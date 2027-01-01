@@ -17,9 +17,9 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
     if camera and player:
-        var target := player.global_position + Vector3(0.0, 1.1, 0.0)
-        var desired := player.global_position + Vector3(0.0, 6.0, 9.0)
-        camera.global_position = camera.global_position.lerp(desired, 0.08)
+        var target := player.global_position + Vector3(0.0, 1.35, 0.0)
+        var desired := player.global_position + Vector3(0.0, 4.2, 6.8)
+        camera.global_position = camera.global_position.lerp(desired, 0.09)
         camera.look_at(target, Vector3.UP)
 
 func _build_world() -> void:
@@ -180,22 +180,37 @@ func _build_player() -> void:
     player.position = Vector3(0.0, 0.1, 4.0)
     var collision := CollisionShape3D.new()
     var shape := CapsuleShape3D.new()
-    shape.radius = 0.38
+    shape.radius = 0.34
     shape.height = 1.65
     collision.shape = shape
     collision.position.y = 0.82
     player.add_child(collision)
 
-    # Blockout sementara Aisyah, memakai warna dari referensi karakter.
-    _add_sphere(player, Vector3(0.0, 1.48, 0.0), Vector3(0.43, 0.48, 0.40), Color(0.96, 0.62, 0.52))
-    _add_sphere(player, Vector3(0.0, 1.67, 0.0), Vector3(0.48, 0.46, 0.43), Color(0.98, 0.67, 0.57))
-    _add_box(player, Vector3(0.0, 0.78, 0.0), Vector3(0.92, 1.05, 0.58), Color(0.35, 0.68, 0.95))
+    # Aisyah: hijab peach, gaun biru muda, gelang warna-warni dan sepatu putih.
+    _add_sphere(player, Vector3(0.0, 1.42, 0.0), Vector3(0.43, 0.48, 0.40), Color(0.96, 0.68, 0.53))
+    _add_sphere(player, Vector3(0.0, 1.60, -0.06), Vector3(0.49, 0.52, 0.46), Color(0.96, 0.55, 0.43))
+    _add_sphere(player, Vector3(0.0, 1.48, 0.31), Vector3(0.34, 0.29, 0.15), Color(0.96, 0.68, 0.53))
+    _add_box(player, Vector3(0.0, 0.79, 0.0), Vector3(0.90, 1.10, 0.62), Color(0.42, 0.70, 0.96))
+    _add_box(player, Vector3(-0.53, 0.82, 0.0), Vector3(0.18, 0.86, 0.20), Color(0.42, 0.70, 0.96))
+    _add_box(player, Vector3(0.53, 0.82, 0.0), Vector3(0.18, 0.86, 0.20), Color(0.42, 0.70, 0.96))
+    _add_sphere(player, Vector3(-0.54, 0.35, 0.08), Vector3(0.13, 0.14, 0.13), Color(0.96, 0.68, 0.53))
+    _add_sphere(player, Vector3(0.54, 0.35, 0.08), Vector3(0.13, 0.14, 0.13), Color(0.96, 0.68, 0.53))
+    _add_box(player, Vector3(-0.22, 0.16, 0.02), Vector3(0.28, 0.25, 0.30), Color(0.96, 0.68, 0.53))
+    _add_box(player, Vector3(0.22, 0.16, 0.02), Vector3(0.28, 0.25, 0.30), Color(0.96, 0.68, 0.53))
+    _add_box(player, Vector3(-0.22, 0.04, 0.12), Vector3(0.34, 0.12, 0.48), Color(0.97, 0.97, 0.94))
+    _add_box(player, Vector3(0.22, 0.04, 0.12), Vector3(0.34, 0.12, 0.48), Color(0.97, 0.97, 0.94))
+    # Mata dan senyum menghadap ke arah depan (+Z).
+    _add_sphere(player, Vector3(-0.15, 1.48, 0.445), Vector3(0.055, 0.075, 0.035), Color(0.12, 0.08, 0.06))
+    _add_sphere(player, Vector3(0.15, 1.48, 0.445), Vector3(0.055, 0.075, 0.035), Color(0.12, 0.08, 0.06))
+    _add_box(player, Vector3(0.0, 1.32, 0.445), Vector3(0.12, 0.025, 0.025), Color(0.65, 0.20, 0.18))
+
     player.set_script(load("res://scripts/player.gd"))
     add_child(player)
 
     camera = Camera3D.new()
     camera.current = true
-    camera.position = Vector3(0.0, 6.0, 9.0)
+    camera.position = Vector3(0.0, 4.2, 6.8)
+    camera.fov = 58.0
     add_child(camera)
 
 func _build_ustadz() -> void:
@@ -203,19 +218,31 @@ func _build_ustadz() -> void:
     ustadz.name = "Ustadz_Pembimbing"
     ustadz.position = Vector3(2.5, 0.0, -3.0)
     add_child(ustadz)
-    # Blockout sementara Ustadz: jaket merah, sarung gelap, peci putih.
-    _add_box(ustadz, Vector3(0.0, 1.05, 0.0), Vector3(0.82, 1.05, 0.48), Color(0.82, 0.08, 0.12))
-    _add_box(ustadz, Vector3(0.0, 0.38, 0.0), Vector3(0.78, 0.82, 0.50), Color(0.12, 0.12, 0.16))
-    _add_sphere(ustadz, Vector3(0.0, 1.85, 0.0), Vector3(0.38, 0.42, 0.36), Color(0.72, 0.43, 0.29))
-    _add_cylinder(ustadz, Vector3(0.0, 2.22, 0.0), 0.34, 0.18, Color(0.94, 0.94, 0.90))
-    _add_label("USTADZ - DEKATI UNTUK BELAJAR", ustadz.position + Vector3(0.0, 2.8, 0.0))
+    # Ustadz: peci putih bermotif sederhana, jaket merah, baju putih, sarung gelap, sandal.
+    _add_box(ustadz, Vector3(0.0, 0.96, 0.0), Vector3(0.82, 0.94, 0.48), Color(0.82, 0.06, 0.10))
+    _add_box(ustadz, Vector3(0.0, 0.98, 0.26), Vector3(0.30, 0.78, 0.035), Color(0.96, 0.96, 0.92))
+    _add_box(ustadz, Vector3(0.0, 0.38, 0.0), Vector3(0.76, 0.78, 0.50), Color(0.13, 0.12, 0.16))
+    _add_sphere(ustadz, Vector3(0.0, 1.78, 0.05), Vector3(0.36, 0.40, 0.34), Color(0.70, 0.43, 0.30))
+    _add_sphere(ustadz, Vector3(0.0, 2.04, -0.01), Vector3(0.38, 0.20, 0.37), Color(0.96, 0.96, 0.92))
+    _add_box(ustadz, Vector3(-0.48, 1.00, 0.0), Vector3(0.20, 0.88, 0.24), Color(0.82, 0.06, 0.10))
+    _add_box(ustadz, Vector3(0.48, 1.00, 0.0), Vector3(0.20, 0.88, 0.24), Color(0.82, 0.06, 0.10))
+    _add_sphere(ustadz, Vector3(-0.48, 0.50, 0.08), Vector3(0.13, 0.14, 0.13), Color(0.70, 0.43, 0.30))
+    _add_sphere(ustadz, Vector3(0.48, 0.50, 0.08), Vector3(0.13, 0.14, 0.13), Color(0.70, 0.43, 0.30))
+    _add_box(ustadz, Vector3(-0.20, 0.10, 0.12), Vector3(0.28, 0.18, 0.40), Color(0.70, 0.43, 0.30))
+    _add_box(ustadz, Vector3(0.20, 0.10, 0.12), Vector3(0.28, 0.18, 0.40), Color(0.70, 0.43, 0.30))
+    _add_box(ustadz, Vector3(-0.20, 0.035, 0.20), Vector3(0.34, 0.08, 0.46), Color(0.20, 0.12, 0.08))
+    _add_box(ustadz, Vector3(0.20, 0.035, 0.20), Vector3(0.34, 0.08, 0.46), Color(0.20, 0.12, 0.08))
+    _add_sphere(ustadz, Vector3(-0.13, 1.80, 0.355), Vector3(0.045, 0.065, 0.025), Color(0.10, 0.07, 0.05))
+    _add_sphere(ustadz, Vector3(0.13, 1.80, 0.355), Vector3(0.045, 0.065, 0.025), Color(0.10, 0.07, 0.05))
+    _add_box(ustadz, Vector3(0.0, 1.66, 0.37), Vector3(0.12, 0.025, 0.025), Color(0.28, 0.10, 0.08))
+    _add_label("USTADZ - DEKATI UNTUK BELAJAR", ustadz.position + Vector3(0.0, 2.55, 0.0))
 
 func _build_hud() -> void:
     var layer := CanvasLayer.new()
     add_child(layer)
     var panel := PanelContainer.new()
     panel.position = Vector2(14.0, 12.0)
-    panel.custom_minimum_size = Vector2(270.0, 88.0)
+    panel.custom_minimum_size = Vector2(270.0, 76.0)
     layer.add_child(panel)
     var info := VBoxContainer.new()
     panel.add_child(info)
@@ -234,23 +261,31 @@ func _build_hud() -> void:
 
     var joystick := Control.new()
     joystick.set_script(load("res://scripts/virtual_joystick.gd"))
-    joystick.position = Vector2(24.0, 350.0)
-    joystick.custom_minimum_size = Vector2(150.0, 150.0)
-    joystick.size = Vector2(150.0, 150.0)
+    joystick.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+    joystick.offset_left = 24.0
+    joystick.offset_top = -174.0
+    joystick.offset_right = 174.0
+    joystick.offset_bottom = -24.0
     joystick.direction_changed.connect(_on_joystick_changed)
     layer.add_child(joystick)
 
     var jump_button := Button.new()
     jump_button.text = "LOMPAT"
-    jump_button.position = Vector2(790.0, 415.0)
-    jump_button.custom_minimum_size = Vector2(130.0, 60.0)
+    jump_button.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+    jump_button.offset_left = -154.0
+    jump_button.offset_top = -92.0
+    jump_button.offset_right = -24.0
+    jump_button.offset_bottom = -24.0
     jump_button.pressed.connect(_on_jump_pressed)
     layer.add_child(jump_button)
 
     var explore_button := Button.new()
     explore_button.text = "INTERAKSI"
-    explore_button.position = Vector2(790.0, 340.0)
-    explore_button.custom_minimum_size = Vector2(130.0, 60.0)
+    explore_button.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+    explore_button.offset_left = -154.0
+    explore_button.offset_top = -170.0
+    explore_button.offset_right = -24.0
+    explore_button.offset_bottom = -102.0
     explore_button.pressed.connect(_on_interact_pressed)
     layer.add_child(explore_button)
 
