@@ -186,21 +186,20 @@ func _build_player() -> void:
     collision.position.y = 0.82
     player.add_child(collision)
 
-    # Aisyah: hijab peach, gaun biru muda, gelang warna-warni dan sepatu putih.
-    # Wajah dan hijab berlapis dengan bagian kain yang turun ke bahu.
-    _add_sphere(player, Vector3(0.0, 1.48, 0.12), Vector3(0.39, 0.43, 0.36), Color(0.96, 0.68, 0.53))
-    _add_sphere(player, Vector3(0.0, 1.68, -0.10), Vector3(0.48, 0.48, 0.43), Color(0.96, 0.57, 0.45))
-    _add_sphere(player, Vector3(-0.34, 1.23, -0.02), Vector3(0.22, 0.48, 0.30), Color(0.96, 0.57, 0.45))
-    _add_sphere(player, Vector3(0.34, 1.23, -0.02), Vector3(0.22, 0.48, 0.30), Color(0.96, 0.57, 0.45))
-    _add_sphere(player, Vector3(0.0, 1.12, 0.25), Vector3(0.37, 0.38, 0.22), Color(0.96, 0.57, 0.45))
+    # Aisyah: wajah bulat, hijab peach yang membingkai wajah dan gaun biru.
+    _add_sphere(player, Vector3(0.0, 1.62, -0.10), Vector3(0.49, 0.49, 0.42), Color(0.96, 0.57, 0.45))
+    _add_sphere(player, Vector3(0.0, 1.49, 0.20), Vector3(0.34, 0.37, 0.30), Color(0.96, 0.68, 0.53))
+    _add_sphere(player, Vector3(-0.31, 1.25, 0.02), Vector3(0.19, 0.43, 0.28), Color(0.96, 0.57, 0.45))
+    _add_sphere(player, Vector3(0.31, 1.25, 0.02), Vector3(0.19, 0.43, 0.28), Color(0.96, 0.57, 0.45))
+    _add_sphere(player, Vector3(0.0, 1.13, 0.18), Vector3(0.34, 0.31, 0.24), Color(0.96, 0.57, 0.45))
     _add_box(player, Vector3(0.0, 0.79, 0.0), Vector3(0.90, 1.10, 0.62), Color(0.42, 0.70, 0.96))
-    _add_sphere(player, Vector3(-0.15, 1.49, 0.445), Vector3(0.085, 0.105, 0.045), Color(0.99, 0.98, 0.94))
-    _add_sphere(player, Vector3(0.15, 1.49, 0.445), Vector3(0.085, 0.105, 0.045), Color(0.99, 0.98, 0.94))
-    _add_sphere(player, Vector3(-0.15, 1.49, 0.482), Vector3(0.043, 0.065, 0.025), Color(0.12, 0.07, 0.05))
-    _add_sphere(player, Vector3(0.15, 1.49, 0.482), Vector3(0.043, 0.065, 0.025), Color(0.12, 0.07, 0.05))
-    _add_sphere(player, Vector3(-0.15, 1.49, 0.505), Vector3(0.018, 0.028, 0.012), Color(1.0, 1.0, 1.0))
-    _add_sphere(player, Vector3(0.15, 1.49, 0.505), Vector3(0.018, 0.028, 0.012), Color(1.0, 1.0, 1.0))
-    _add_sphere(player, Vector3(0.0, 1.37, 0.49), Vector3(0.035, 0.045, 0.025), Color(0.88, 0.53, 0.42))
+    _add_sphere(player, Vector3(-0.125, 1.52, 0.465), Vector3(0.075, 0.095, 0.045), Color(0.99, 0.98, 0.94))
+    _add_sphere(player, Vector3(0.125, 1.52, 0.465), Vector3(0.075, 0.095, 0.045), Color(0.99, 0.98, 0.94))
+    _add_sphere(player, Vector3(-0.125, 1.52, 0.505), Vector3(0.040, 0.060, 0.025), Color(0.12, 0.07, 0.05))
+    _add_sphere(player, Vector3(0.125, 1.52, 0.505), Vector3(0.040, 0.060, 0.025), Color(0.12, 0.07, 0.05))
+    _add_sphere(player, Vector3(-0.138, 1.545, 0.525), Vector3(0.014, 0.020, 0.010), Color(1.0, 1.0, 1.0))
+    _add_sphere(player, Vector3(0.112, 1.545, 0.525), Vector3(0.014, 0.020, 0.010), Color(1.0, 1.0, 1.0))
+    _add_sphere(player, Vector3(0.0, 1.38, 0.485), Vector3(0.035, 0.025, 0.018), Color(0.78, 0.35, 0.30))
     _add_box(player, Vector3(-0.53, 0.82, 0.0), Vector3(0.18, 0.86, 0.20), Color(0.42, 0.70, 0.96))
     _add_box(player, Vector3(0.53, 0.82, 0.0), Vector3(0.18, 0.86, 0.20), Color(0.42, 0.70, 0.96))
     _add_sphere(player, Vector3(-0.54, 0.35, 0.08), Vector3(0.13, 0.14, 0.13), Color(0.96, 0.68, 0.53))
@@ -209,11 +208,6 @@ func _build_player() -> void:
     _add_box(player, Vector3(0.22, 0.16, 0.02), Vector3(0.28, 0.25, 0.30), Color(0.96, 0.68, 0.53))
     _add_box(player, Vector3(-0.22, 0.04, 0.12), Vector3(0.34, 0.12, 0.48), Color(0.97, 0.97, 0.94))
     _add_box(player, Vector3(0.22, 0.04, 0.12), Vector3(0.34, 0.12, 0.48), Color(0.97, 0.97, 0.94))
-    # Mata dan senyum menghadap ke arah depan (+Z).
-    _add_sphere(player, Vector3(-0.15, 1.48, 0.445), Vector3(0.055, 0.075, 0.035), Color(0.12, 0.08, 0.06))
-    _add_sphere(player, Vector3(0.15, 1.48, 0.445), Vector3(0.055, 0.075, 0.035), Color(0.12, 0.08, 0.06))
-    _add_box(player, Vector3(0.0, 1.32, 0.445), Vector3(0.12, 0.025, 0.025), Color(0.65, 0.20, 0.18))
-
     player.set_script(load("res://scripts/player.gd"))
     add_child(player)
 
