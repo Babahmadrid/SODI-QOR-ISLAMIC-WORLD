@@ -187,10 +187,20 @@ func _build_player() -> void:
     player.add_child(collision)
 
     # Aisyah: hijab peach, gaun biru muda, gelang warna-warni dan sepatu putih.
-    _add_sphere(player, Vector3(0.0, 1.42, 0.0), Vector3(0.43, 0.48, 0.40), Color(0.96, 0.68, 0.53))
-    _add_sphere(player, Vector3(0.0, 1.60, -0.06), Vector3(0.49, 0.52, 0.46), Color(0.96, 0.55, 0.43))
-    _add_sphere(player, Vector3(0.0, 1.48, 0.31), Vector3(0.34, 0.29, 0.15), Color(0.96, 0.68, 0.53))
+    # Wajah dan hijab berlapis dengan bagian kain yang turun ke bahu.
+    _add_sphere(player, Vector3(0.0, 1.48, 0.12), Vector3(0.39, 0.43, 0.36), Color(0.96, 0.68, 0.53))
+    _add_sphere(player, Vector3(0.0, 1.68, -0.10), Vector3(0.48, 0.48, 0.43), Color(0.96, 0.57, 0.45))
+    _add_sphere(player, Vector3(-0.34, 1.23, -0.02), Vector3(0.22, 0.48, 0.30), Color(0.96, 0.57, 0.45))
+    _add_sphere(player, Vector3(0.34, 1.23, -0.02), Vector3(0.22, 0.48, 0.30), Color(0.96, 0.57, 0.45))
+    _add_sphere(player, Vector3(0.0, 1.12, 0.25), Vector3(0.37, 0.38, 0.22), Color(0.96, 0.57, 0.45))
     _add_box(player, Vector3(0.0, 0.79, 0.0), Vector3(0.90, 1.10, 0.62), Color(0.42, 0.70, 0.96))
+    _add_sphere(player, Vector3(-0.15, 1.49, 0.445), Vector3(0.085, 0.105, 0.045), Color(0.99, 0.98, 0.94))
+    _add_sphere(player, Vector3(0.15, 1.49, 0.445), Vector3(0.085, 0.105, 0.045), Color(0.99, 0.98, 0.94))
+    _add_sphere(player, Vector3(-0.15, 1.49, 0.482), Vector3(0.043, 0.065, 0.025), Color(0.12, 0.07, 0.05))
+    _add_sphere(player, Vector3(0.15, 1.49, 0.482), Vector3(0.043, 0.065, 0.025), Color(0.12, 0.07, 0.05))
+    _add_sphere(player, Vector3(-0.15, 1.49, 0.505), Vector3(0.018, 0.028, 0.012), Color(1.0, 1.0, 1.0))
+    _add_sphere(player, Vector3(0.15, 1.49, 0.505), Vector3(0.018, 0.028, 0.012), Color(1.0, 1.0, 1.0))
+    _add_sphere(player, Vector3(0.0, 1.37, 0.49), Vector3(0.035, 0.045, 0.025), Color(0.88, 0.53, 0.42))
     _add_box(player, Vector3(-0.53, 0.82, 0.0), Vector3(0.18, 0.86, 0.20), Color(0.42, 0.70, 0.96))
     _add_box(player, Vector3(0.53, 0.82, 0.0), Vector3(0.18, 0.86, 0.20), Color(0.42, 0.70, 0.96))
     _add_sphere(player, Vector3(-0.54, 0.35, 0.08), Vector3(0.13, 0.14, 0.13), Color(0.96, 0.68, 0.53))
@@ -222,8 +232,18 @@ func _build_ustadz() -> void:
     _add_box(ustadz, Vector3(0.0, 0.96, 0.0), Vector3(0.82, 0.94, 0.48), Color(0.82, 0.06, 0.10))
     _add_box(ustadz, Vector3(0.0, 0.98, 0.26), Vector3(0.30, 0.78, 0.035), Color(0.96, 0.96, 0.92))
     _add_box(ustadz, Vector3(0.0, 0.38, 0.0), Vector3(0.76, 0.78, 0.50), Color(0.13, 0.12, 0.16))
+    # Motif sarung geometris sederhana.
+    for y in [0.12, 0.30, 0.48, 0.66]:
+        _add_box(ustadz, Vector3(0.0, y, 0.258), Vector3(0.72, 0.025, 0.025), Color(0.72, 0.66, 0.58))
+    for x in [-0.24, 0.0, 0.24]:
+        _add_box(ustadz, Vector3(x, 0.40, 0.267), Vector3(0.025, 0.48, 0.025), Color(0.72, 0.66, 0.58))
     _add_sphere(ustadz, Vector3(0.0, 1.78, 0.05), Vector3(0.36, 0.40, 0.34), Color(0.70, 0.43, 0.30))
-    _add_sphere(ustadz, Vector3(0.0, 2.04, -0.01), Vector3(0.38, 0.20, 0.37), Color(0.96, 0.96, 0.92))
+    _add_cylinder(ustadz, Vector3(0.0, 2.04, -0.01), 0.34, 0.16, Color(0.96, 0.96, 0.92))
+    # Garis silang pada peci putih sebagai motif kain.
+    for x in [-0.20, -0.10, 0.0, 0.10, 0.20]:
+        _add_box(ustadz, Vector3(x, 2.125, 0.0), Vector3(0.018, 0.012, 0.58), Color(0.55, 0.48, 0.62))
+    for z in [-0.20, -0.10, 0.0, 0.10, 0.20]:
+        _add_box(ustadz, Vector3(0.0, 2.126, z), Vector3(0.58, 0.012, 0.018), Color(0.55, 0.48, 0.62))
     _add_box(ustadz, Vector3(-0.48, 1.00, 0.0), Vector3(0.20, 0.88, 0.24), Color(0.82, 0.06, 0.10))
     _add_box(ustadz, Vector3(0.48, 1.00, 0.0), Vector3(0.20, 0.88, 0.24), Color(0.82, 0.06, 0.10))
     _add_sphere(ustadz, Vector3(-0.48, 0.50, 0.08), Vector3(0.13, 0.14, 0.13), Color(0.70, 0.43, 0.30))
