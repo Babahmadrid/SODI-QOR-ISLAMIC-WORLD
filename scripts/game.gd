@@ -222,34 +222,28 @@ func _build_ustadz() -> void:
     ustadz.name = "Ustadz_Pembimbing"
     ustadz.position = Vector3(2.5, 0.0, -3.0)
     add_child(ustadz)
-    # Ustadz: peci putih bermotif sederhana, jaket merah, baju putih, sarung gelap, sandal.
-    _add_box(ustadz, Vector3(0.0, 0.96, 0.0), Vector3(0.82, 0.94, 0.48), Color(0.82, 0.06, 0.10))
-    _add_box(ustadz, Vector3(0.0, 0.98, 0.26), Vector3(0.30, 0.78, 0.035), Color(0.96, 0.96, 0.92))
-    _add_box(ustadz, Vector3(0.0, 0.38, 0.0), Vector3(0.76, 0.78, 0.50), Color(0.13, 0.12, 0.16))
-    # Motif sarung geometris sederhana.
-    for y in [0.12, 0.30, 0.48, 0.66]:
-        _add_box(ustadz, Vector3(0.0, y, 0.258), Vector3(0.72, 0.025, 0.025), Color(0.72, 0.66, 0.58))
-    for x in [-0.24, 0.0, 0.24]:
-        _add_box(ustadz, Vector3(x, 0.40, 0.267), Vector3(0.025, 0.48, 0.025), Color(0.72, 0.66, 0.58))
-    _add_sphere(ustadz, Vector3(0.0, 1.78, 0.05), Vector3(0.36, 0.40, 0.34), Color(0.70, 0.43, 0.30))
-    _add_cylinder(ustadz, Vector3(0.0, 2.04, -0.01), 0.34, 0.16, Color(0.96, 0.96, 0.92))
-    # Garis silang pada peci putih sebagai motif kain.
-    for x in [-0.20, -0.10, 0.0, 0.10, 0.20]:
-        _add_box(ustadz, Vector3(x, 2.125, 0.0), Vector3(0.018, 0.012, 0.58), Color(0.55, 0.48, 0.62))
-    for z in [-0.20, -0.10, 0.0, 0.10, 0.20]:
-        _add_box(ustadz, Vector3(0.0, 2.126, z), Vector3(0.58, 0.012, 0.018), Color(0.55, 0.48, 0.62))
-    _add_box(ustadz, Vector3(-0.48, 1.00, 0.0), Vector3(0.20, 0.88, 0.24), Color(0.82, 0.06, 0.10))
-    _add_box(ustadz, Vector3(0.48, 1.00, 0.0), Vector3(0.20, 0.88, 0.24), Color(0.82, 0.06, 0.10))
-    _add_sphere(ustadz, Vector3(-0.48, 0.50, 0.08), Vector3(0.13, 0.14, 0.13), Color(0.70, 0.43, 0.30))
-    _add_sphere(ustadz, Vector3(0.48, 0.50, 0.08), Vector3(0.13, 0.14, 0.13), Color(0.70, 0.43, 0.30))
-    _add_box(ustadz, Vector3(-0.20, 0.10, 0.12), Vector3(0.28, 0.18, 0.40), Color(0.70, 0.43, 0.30))
-    _add_box(ustadz, Vector3(0.20, 0.10, 0.12), Vector3(0.28, 0.18, 0.40), Color(0.70, 0.43, 0.30))
-    _add_box(ustadz, Vector3(-0.20, 0.035, 0.20), Vector3(0.34, 0.08, 0.46), Color(0.20, 0.12, 0.08))
-    _add_box(ustadz, Vector3(0.20, 0.035, 0.20), Vector3(0.34, 0.08, 0.46), Color(0.20, 0.12, 0.08))
-    _add_sphere(ustadz, Vector3(-0.13, 1.80, 0.355), Vector3(0.045, 0.065, 0.025), Color(0.10, 0.07, 0.05))
-    _add_sphere(ustadz, Vector3(0.13, 1.80, 0.355), Vector3(0.045, 0.065, 0.025), Color(0.10, 0.07, 0.05))
-    _add_box(ustadz, Vector3(0.0, 1.66, 0.37), Vector3(0.12, 0.025, 0.025), Color(0.28, 0.10, 0.08))
-    _add_label("USTADZ - DEKATI UNTUK BELAJAR", ustadz.position + Vector3(0.0, 2.55, 0.0))
+
+    # Gunakan model GLB referensi yang disimpan di assets/characters.
+    var model_path := "res://assets/characters/SODI_QOR_Ustadz_3D_Prototype.glb"
+    var model_scene := load(model_path) as PackedScene
+    if model_scene:
+        var model := model_scene.instantiate()
+        model.name = "Model_Ustadz_3D"
+        model.position = Vector3(0.0, 1.15, 0.0)
+        ustadz.add_child(model)
+    else:
+        push_warning("Model Ustadz GLB tidak ditemukan: " + model_path)
+        _add_sphere(ustadz, Vector3(0.0, 1.0, 0.0), Vector3(0.35, 0.45, 0.3), Color(0.7, 0.43, 0.3))
+
+    var collision := CollisionShape3D.new()
+    var shape := CapsuleShape3D.new()
+    shape.radius = 0.48
+    shape.height = 2.0
+    collision.shape = shape
+    collision.position.y = 1.0
+    ustadz.add_child(collision)
+
+    _add_label("USTADZ - DEKATI UNTUK BELAJAR", ustadz.position + Vector3(0.0, 2.65, 0.0))
 
 func _build_hud() -> void:
     var layer := CanvasLayer.new()
