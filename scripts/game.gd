@@ -1,6 +1,7 @@
 extends Node3D
 
 var player: CharacterBody3D
+var ustadz: Node3D
 var camera: Camera3D
 var stats_label: Label
 var quest_label: Label
@@ -10,6 +11,7 @@ var stars := 0
 func _ready() -> void:
     _build_world()
     _build_player()
+    _build_ustadz()
     _build_hud()
     _update_stats()
 
@@ -174,21 +176,20 @@ func _add_label(text_value: String, pos: Vector3) -> void:
 
 func _build_player() -> void:
     player = CharacterBody3D.new()
-    player.name = "Player"
-    player.position = Vector3(0.0, 1.2, 4.0)
-    var capsule_mesh := MeshInstance3D.new()
-    var capsule := CapsuleMesh.new()
-    capsule.radius = 0.45
-    capsule.height = 1.8
-    capsule_mesh.mesh = capsule
-    capsule_mesh.material_override = _material(Color(0.12, 0.48, 0.95))
-    player.add_child(capsule_mesh)
+    player.name = "Aisyah_Player"
+    player.position = Vector3(0.0, 0.1, 4.0)
     var collision := CollisionShape3D.new()
     var shape := CapsuleShape3D.new()
-    shape.radius = 0.45
-    shape.height = 1.8
+    shape.radius = 0.38
+    shape.height = 1.65
     collision.shape = shape
+    collision.position.y = 0.82
     player.add_child(collision)
+
+    # Blockout sementara Aisyah, memakai warna dari referensi karakter.
+    _add_sphere(player, Vector3(0.0, 1.48, 0.0), Vector3(0.43, 0.48, 0.40), Color(0.96, 0.62, 0.52))
+    _add_sphere(player, Vector3(0.0, 1.67, 0.0), Vector3(0.48, 0.46, 0.43), Color(0.98, 0.67, 0.57))
+    _add_box(player, Vector3(0.0, 0.78, 0.0), Vector3(0.92, 1.05, 0.58), Color(0.35, 0.68, 0.95))
     player.set_script(load("res://scripts/player.gd"))
     add_child(player)
 
@@ -196,6 +197,18 @@ func _build_player() -> void:
     camera.current = true
     camera.position = Vector3(0.0, 6.0, 9.0)
     add_child(camera)
+
+func _build_ustadz() -> void:
+    ustadz = Node3D.new()
+    ustadz.name = "Ustadz_Pembimbing"
+    ustadz.position = Vector3(2.5, 0.0, -3.0)
+    add_child(ustadz)
+    # Blockout sementara Ustadz: jaket merah, sarung gelap, peci putih.
+    _add_box(ustadz, Vector3(0.0, 1.05, 0.0), Vector3(0.82, 1.05, 0.48), Color(0.82, 0.08, 0.12))
+    _add_box(ustadz, Vector3(0.0, 0.38, 0.0), Vector3(0.78, 0.82, 0.50), Color(0.12, 0.12, 0.16))
+    _add_sphere(ustadz, Vector3(0.0, 1.85, 0.0), Vector3(0.38, 0.42, 0.36), Color(0.72, 0.43, 0.29))
+    _add_cylinder(ustadz, Vector3(0.0, 2.22, 0.0), 0.34, 0.18, Color(0.94, 0.94, 0.90))
+    _add_label("USTADZ - DEKATI UNTUK BELAJAR", ustadz.position + Vector3(0.0, 2.8, 0.0))
 
 func _build_hud() -> void:
     var layer := CanvasLayer.new()
@@ -250,10 +263,13 @@ func _on_jump_pressed() -> void:
         player.velocity.y = player.jump_velocity
 
 func _on_interact_pressed() -> void:
-    xp += 10
-    stars += 1
-    quest_label.text = "HEBAT! Kamu mendapat 10 XP dan 1 bintang. Terus belajar!"
-    _update_stats()
+    if player and ustadz and player.global_position.distance_to(ustadz.global_position) < 5.0:
+        quest_label.text = "USTADZ: Assalamu'alaikum! Ayo belajar doa harian dan adab."
+        xp += 10
+        stars += 1
+        _update_stats()
+    else:
+        quest_label.text = "Dekati Ustadz berjaket merah untuk memulai pelajaran."
 
 func _update_stats() -> void:
     if stats_label:
