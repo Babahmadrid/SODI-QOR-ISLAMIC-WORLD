@@ -1,0 +1,9 @@
+6d3b77f294a95ad2bb592a87da89201d
+::res://::1798768780
+README.md::TextFile::-1::1798767763::0::1::::<><><>0<>0<><>::
+::res://scenes/::1798767763
+Main.tscn::PackedScene::-1::1798767763::0::1::::<><><>0<>0<><>::res://scripts/game.gd
+::res://scripts/::1798767763
+game.gd::GDScript::9089759926716895544::1798767763::0::1::::<>Node3D<><>0<>0<><>::
+player.gd::GDScript::2360082339062508543::1798767763::0::1::::<>CharacterBody3D<><>0<>0<><>::
+virtual_joystick.gd::GDScript::8530783540876343335::1798767763::0::1::::<>Control<><>0<>0<><>::
