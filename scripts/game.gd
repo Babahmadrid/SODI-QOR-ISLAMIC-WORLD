@@ -195,6 +195,9 @@ func _build_player() -> void:
     if character_scene:
         var character_model := character_scene.instantiate()
         character_model.name = "Aisyah_Hijab_Model"
+        # GLB Aisyah tampil lebih kecil dari NPC Ustadz; naikkan skala visual
+        # tanpa mengubah node fisika, joystick, atau area interaksi.
+        character_model.scale = Vector3.ONE * 1.4
         visual.add_child(character_model)
         _play_character_idle(character_model)
     else:
