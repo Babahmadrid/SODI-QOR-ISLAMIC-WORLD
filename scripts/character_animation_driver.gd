@@ -3,6 +3,9 @@ extends Node3D
 
 @export var walk_speed_threshold: float = 0.18
 @export var playback_speed: float = 1.0
+@export var reference_walk_speed: float = 3.2
+@export var min_walk_animation_speed: float = 0.65
+@export var max_walk_animation_speed: float = 1.8
 
 var animation_player: AnimationPlayer
 var idle_animation: StringName = &""
@@ -25,12 +28,8 @@ func _ready() -> void:
 
 	if idle_animation == &"" and names.size() > 0:
 		idle_animation = StringName(names[0])
-	if idle_animation != &"":
-		_play(idle_animation)
 
 	if walk_animation != &"":
-		# GLB tertentu mengimpor klip berjalan sebagai sekali putar.
-		# Paksa loop agar langkah terus berulang selama joystick ditekan.
 		var walk_clip := animation_player.get_animation(walk_animation)
 		if walk_clip != null:
 			walk_clip.loop_mode = Animation.LOOP_LINEAR
@@ -40,23 +39,39 @@ func _ready() -> void:
 		if idle_clip != null:
 			idle_clip.loop_mode = Animation.LOOP_LINEAR
 
+	if idle_animation != &"":
+		_play(idle_animation)
+	else:
+		push_warning("Animasi idle tidak ditemukan. Daftar animasi: " + ", ".join(names))
+
 	if walk_animation == &"":
 		push_warning("Animasi berjalan tidak ditemukan. Daftar animasi: " + ", ".join(names))
 
 func _process(_delta: float) -> void:
 	if animation_player == null or not is_instance_valid(animation_player):
 		return
+
 	var ancestor: Node = get_parent()
 	while ancestor != null and not (ancestor is CharacterBody3D):
 		ancestor = ancestor.get_parent()
 	var actor := ancestor as CharacterBody3D
 	if actor == null:
 		return
+
 	var horizontal_speed := Vector2(actor.velocity.x, actor.velocity.z).length()
 	if horizontal_speed >= walk_speed_threshold and walk_animation != &"":
 		_play(walk_animation)
+		# Match the cadence of the imported arm-and-leg cycle to actual travel
+		# speed. All limbs remain in the same authored clip and phase.
+		var speed_ratio := horizontal_speed / maxf(reference_walk_speed, 0.01)
+		animation_player.speed_scale = playback_speed * clampf(
+			speed_ratio,
+			min_walk_animation_speed,
+			max_walk_animation_speed
+		)
 	elif idle_animation != &"":
 		_play(idle_animation)
+		animation_player.speed_scale = 1.0
 
 func _play(clip: StringName) -> void:
 	if clip == current_animation:
