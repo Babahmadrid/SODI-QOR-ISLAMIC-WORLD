@@ -34,7 +34,10 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if animation_player == null or not is_instance_valid(animation_player):
 		return
-	var actor := get_parent() as CharacterBody3D
+	var ancestor: Node = get_parent()
+	while ancestor != null and not (ancestor is CharacterBody3D):
+		ancestor = ancestor.get_parent()
+	var actor := ancestor as CharacterBody3D
 	if actor == null:
 		return
 	var horizontal_speed := Vector2(actor.velocity.x, actor.velocity.z).length()
