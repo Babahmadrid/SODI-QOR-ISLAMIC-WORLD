@@ -181,33 +181,18 @@ func _build_player() -> void:
     var collision := CollisionShape3D.new()
     var shape := CapsuleShape3D.new()
     shape.radius = 0.34
-    shape.height = 1.65
+    shape.height = 1.85
     collision.shape = shape
-    collision.position.y = 0.82
+    collision.position.y = 0.92
     player.add_child(collision)
 
-    # Aisyah: wajah bulat, hijab peach yang membingkai wajah dan gaun biru.
-    _add_sphere(player, Vector3(0.0, 1.62, -0.10), Vector3(0.49, 0.49, 0.42), Color(0.96, 0.57, 0.45))
-    _add_sphere(player, Vector3(0.0, 1.49, 0.20), Vector3(0.34, 0.37, 0.30), Color(0.96, 0.68, 0.53))
-    _add_sphere(player, Vector3(-0.31, 1.25, 0.02), Vector3(0.19, 0.43, 0.28), Color(0.96, 0.57, 0.45))
-    _add_sphere(player, Vector3(0.31, 1.25, 0.02), Vector3(0.19, 0.43, 0.28), Color(0.96, 0.57, 0.45))
-    _add_sphere(player, Vector3(0.0, 1.13, 0.18), Vector3(0.34, 0.31, 0.24), Color(0.96, 0.57, 0.45))
-    _add_box(player, Vector3(0.0, 0.79, 0.0), Vector3(0.90, 1.10, 0.62), Color(0.42, 0.70, 0.96))
-    _add_sphere(player, Vector3(-0.125, 1.52, 0.465), Vector3(0.075, 0.095, 0.045), Color(0.99, 0.98, 0.94))
-    _add_sphere(player, Vector3(0.125, 1.52, 0.465), Vector3(0.075, 0.095, 0.045), Color(0.99, 0.98, 0.94))
-    _add_sphere(player, Vector3(-0.125, 1.52, 0.505), Vector3(0.040, 0.060, 0.025), Color(0.12, 0.07, 0.05))
-    _add_sphere(player, Vector3(0.125, 1.52, 0.505), Vector3(0.040, 0.060, 0.025), Color(0.12, 0.07, 0.05))
-    _add_sphere(player, Vector3(-0.138, 1.545, 0.525), Vector3(0.014, 0.020, 0.010), Color(1.0, 1.0, 1.0))
-    _add_sphere(player, Vector3(0.112, 1.545, 0.525), Vector3(0.014, 0.020, 0.010), Color(1.0, 1.0, 1.0))
-    _add_sphere(player, Vector3(0.0, 1.38, 0.485), Vector3(0.035, 0.025, 0.018), Color(0.78, 0.35, 0.30))
-    _add_box(player, Vector3(-0.53, 0.82, 0.0), Vector3(0.18, 0.86, 0.20), Color(0.42, 0.70, 0.96))
-    _add_box(player, Vector3(0.53, 0.82, 0.0), Vector3(0.18, 0.86, 0.20), Color(0.42, 0.70, 0.96))
-    _add_sphere(player, Vector3(-0.54, 0.35, 0.08), Vector3(0.13, 0.14, 0.13), Color(0.96, 0.68, 0.53))
-    _add_sphere(player, Vector3(0.54, 0.35, 0.08), Vector3(0.13, 0.14, 0.13), Color(0.96, 0.68, 0.53))
-    _add_box(player, Vector3(-0.22, 0.16, 0.02), Vector3(0.28, 0.25, 0.30), Color(0.96, 0.68, 0.53))
-    _add_box(player, Vector3(0.22, 0.16, 0.02), Vector3(0.28, 0.25, 0.30), Color(0.96, 0.68, 0.53))
-    _add_box(player, Vector3(-0.22, 0.04, 0.12), Vector3(0.34, 0.12, 0.48), Color(0.97, 0.97, 0.94))
-    _add_box(player, Vector3(0.22, 0.04, 0.12), Vector3(0.34, 0.12, 0.48), Color(0.97, 0.97, 0.94))
+    # Visual rig terpisah dari badan fisika agar animasi tidak mengganggu kontrol.
+    var visual := Node3D.new()
+    visual.name = "Aisyah_Animated_Visual"
+    visual.set_script(load("res://scripts/character_visual.gd"))
+    visual.set("character_kind", "aisyah")
+    player.add_child(visual)
+
     player.set_script(load("res://scripts/player.gd"))
     add_child(player)
 
@@ -223,17 +208,11 @@ func _build_ustadz() -> void:
     ustadz.position = Vector3(2.5, 0.0, -3.0)
     add_child(ustadz)
 
-    # Gunakan model GLB referensi yang disimpan di assets/characters.
-    var model_path := "res://assets/characters/SODI_QOR_Ustadz_3D_Prototype.glb"
-    var model_scene := load(model_path) as PackedScene
-    if model_scene:
-        var model := model_scene.instantiate()
-        model.name = "Model_Ustadz_3D"
-        model.position = Vector3(0.0, 1.15, 0.0)
-        ustadz.add_child(model)
-    else:
-        push_warning("Model Ustadz GLB tidak ditemukan: " + model_path)
-        _add_sphere(ustadz, Vector3(0.0, 1.0, 0.0), Vector3(0.35, 0.45, 0.3), Color(0.7, 0.43, 0.3))
+    var visual := Node3D.new()
+    visual.name = "Ustadz_Animated_Visual"
+    visual.set_script(load("res://scripts/character_visual.gd"))
+    visual.set("character_kind", "ustadz")
+    ustadz.add_child(visual)
 
     var collision := CollisionShape3D.new()
     var shape := CapsuleShape3D.new()
@@ -241,7 +220,10 @@ func _build_ustadz() -> void:
     shape.height = 2.0
     collision.shape = shape
     collision.position.y = 1.0
-    ustadz.add_child(collision)
+    # Area interaksi tetap menggunakan posisi root Ustadz.
+    var body := StaticBody3D.new()
+    body.add_child(collision)
+    ustadz.add_child(body)
 
     _add_label("USTADZ - DEKATI UNTUK BELAJAR", ustadz.position + Vector3(0.0, 2.65, 0.0))
 
