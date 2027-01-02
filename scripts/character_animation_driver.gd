@@ -50,7 +50,7 @@ func _ready() -> void:
 
 func _correct_walk_arm_pose(clip: Animation) -> void:
 	# The imported walk clip holds Aisyah's upper arms too far behind her torso.
-	# Add a small forward shoulder bias to every keyed pose while preserving
+	# Apply a stronger forward shoulder correction to every keyed pose while preserving
 	# the original left/right swing, elbow motion, and timing.
 	for track_index in range(clip.get_track_count()):
 		if clip.track_get_type(track_index) != Animation.TYPE_ROTATION_3D:
@@ -63,8 +63,8 @@ func _correct_walk_arm_pose(clip: Animation) -> void:
 			var key_value: Variant = clip.track_get_key_value(track_index, key_index)
 			if key_value is Quaternion:
 				var original := key_value as Quaternion
-				var forward_bias := Quaternion(Vector3.RIGHT, -0.35)
-				clip.track_set_key_value(track_index, key_index, original * forward_bias)
+				var forward_bias := Quaternion(Vector3.RIGHT, 0.55)
+				clip.track_set_key_value(track_index, key_index, forward_bias * original)
 
 func _process(_delta: float) -> void:
 	if animation_player == null or not is_instance_valid(animation_player):
