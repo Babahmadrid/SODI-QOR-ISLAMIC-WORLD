@@ -33,7 +33,6 @@ func _ready() -> void:
 		var walk_clip := animation_player.get_animation(walk_animation)
 		if walk_clip != null:
 			walk_clip.loop_mode = Animation.LOOP_LINEAR
-			_correct_walk_arm_pose(walk_clip)
 
 	if idle_animation != &"" and idle_animation != walk_animation:
 		var idle_clip := animation_player.get_animation(idle_animation)
@@ -47,24 +46,6 @@ func _ready() -> void:
 
 	if walk_animation == &"":
 		push_warning("Animasi berjalan tidak ditemukan. Daftar animasi: " + ", ".join(names))
-
-func _correct_walk_arm_pose(clip: Animation) -> void:
-	# The imported walk clip holds Aisyah's upper arms too far behind her torso.
-	# Apply a stronger forward shoulder correction to every keyed pose while preserving
-	# the original left/right swing, elbow motion, and timing.
-	for track_index in range(clip.get_track_count()):
-		if clip.track_get_type(track_index) != Animation.TYPE_ROTATION_3D:
-			continue
-		var track_path := String(clip.track_get_path(track_index))
-		var is_upper_arm := track_path.contains("LeftUpperArm") or track_path.contains("RightUpperArm")
-		if not is_upper_arm:
-			continue
-		for key_index in range(clip.track_get_key_count(track_index)):
-			var key_value: Variant = clip.track_get_key_value(track_index, key_index)
-			if key_value is Quaternion:
-				var original := key_value as Quaternion
-				var forward_bias := Quaternion(Vector3.RIGHT, 0.55)
-				clip.track_set_key_value(track_index, key_index, forward_bias * original)
 
 func _process(_delta: float) -> void:
 	if animation_player == null or not is_instance_valid(animation_player):
