@@ -198,8 +198,8 @@ func _build_player() -> void:
         # GLB Aisyah tampil lebih kecil dari NPC Ustadz; naikkan skala visual
         # tanpa mengubah node fisika, joystick, atau area interaksi.
         character_model.scale = Vector3.ONE * 1.4
+        character_model.set_script(load("res://scripts/character_animation_driver.gd"))
         visual.add_child(character_model)
-        _play_character_idle(character_model)
     else:
         push_warning("Model Aisyah tidak ditemukan: res://assets/characters/Aisyah_Hijab_Animated.glb")
         visual.set_script(load("res://scripts/character_visual.gd"))
