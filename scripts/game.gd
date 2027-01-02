@@ -186,12 +186,21 @@ func _build_player() -> void:
     collision.position.y = 0.92
     player.add_child(collision)
 
-    # Visual rig terpisah dari badan fisika agar animasi tidak mengganggu kontrol.
+    # Model GLB berhijab; node fisika tetap terpisah agar kontrol pemain tidak berubah.
     var visual := Node3D.new()
     visual.name = "Aisyah_Animated_Visual"
-    visual.set_script(load("res://scripts/character_visual.gd"))
-    visual.set("character_kind", "aisyah")
     player.add_child(visual)
+
+    var character_scene := load("res://assets/characters/Aisyah_Hijab_Animated.glb") as PackedScene
+    if character_scene:
+        var character_model := character_scene.instantiate()
+        character_model.name = "Aisyah_Hijab_Model"
+        visual.add_child(character_model)
+        _play_character_idle(character_model)
+    else:
+        push_warning("Model Aisyah tidak ditemukan: res://assets/characters/Aisyah_Hijab_Animated.glb")
+        visual.set_script(load("res://scripts/character_visual.gd"))
+        visual.set("character_kind", "aisyah")
 
     player.set_script(load("res://scripts/player.gd"))
     add_child(player)
@@ -201,6 +210,16 @@ func _build_player() -> void:
     camera.position = Vector3(0.0, 4.2, 6.8)
     camera.fov = 58.0
     add_child(camera)
+
+func _play_character_idle(model: Node) -> void:
+    var animation_player := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+    if animation_player == null:
+        return
+    var clips := animation_player.get_animation_list()
+    if clips.has("idle-subtle"):
+        animation_player.play("idle-subtle")
+    elif clips.size() > 0:
+        animation_player.play(clips[0])
 
 func _build_ustadz() -> void:
     ustadz = Node3D.new()
