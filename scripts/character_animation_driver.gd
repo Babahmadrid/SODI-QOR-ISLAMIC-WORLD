@@ -28,6 +28,18 @@ func _ready() -> void:
 	if idle_animation != &"":
 		_play(idle_animation)
 
+	if walk_animation != &"":
+		# GLB tertentu mengimpor klip berjalan sebagai sekali putar.
+		# Paksa loop agar langkah terus berulang selama joystick ditekan.
+		var walk_clip := animation_player.get_animation(walk_animation)
+		if walk_clip != null:
+			walk_clip.loop_mode = Animation.LOOP_LINEAR
+
+	if idle_animation != &"" and idle_animation != walk_animation:
+		var idle_clip := animation_player.get_animation(idle_animation)
+		if idle_clip != null:
+			idle_clip.loop_mode = Animation.LOOP_LINEAR
+
 	if walk_animation == &"":
 		push_warning("Animasi berjalan tidak ditemukan. Daftar animasi: " + ", ".join(names))
 
